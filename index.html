@@ -1,10 +1,39 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <title>Serena Mei | Portfolio</title>
-  <script>location.replace("Serena-Mei-Portfolio.html" + location.search + location.hash);</script>
-  <meta http-equiv="refresh" content="0; url=Serena-Mei-Portfolio.html">
-</head>
-<body><a href="Serena-Mei-Portfolio.html">Open Serena Mei’s portfolio</a></body>
-</html>
+---
+layout: null
+---
+{% capture portfolio %}{% include_relative Serena-Mei-Portfolio.html %}{% endcapture %}
+{% capture caseData %}
+  const caseStudies = [
+    {
+      id: "fed-wording",
+      title: "When the Fed changes its wording",
+      type: "Data engineering · UW team project",
+      summary: "How do changes in Federal Reserve statements line up with changes in market volatility?",
+      detail: "Our Python pipeline cleans the text, compares each statement with the previous release and builds one row per announcement. Each row combines wording changes, the policy decision and the daily change in the VIX volatility index.",
+      note: "A weekend or holiday announcement has no market close that day. We match it to the first trading day on or after the release and keep both dates so the join can be checked."
+    },
+    {
+      id: "cpl",
+      title: "How do people prepare for a difficult conversation?",
+      type: "Product discovery · Crossing Party Lines",
+      summary: "I designed a survey and an interview follow-up to explore rehearsal before a conversation and support during a real exchange.",
+      detail: "As a product team volunteer, I built the survey in Google Forms and refined the interview guide. I used concrete scenarios and separated optional interview sign-up so people could give feedback without leaving contact details.",
+      note: "The survey is in team review. A question for follow-up interviews is when private feedback feels helpful and when it interrupts the conversation."
+    }
+  ];
+  for (const study of caseStudies) {
+    projects.push({ n: String(projects.length + 1).padStart(2, "0"), title: study.title, type: study.type, description: study.summary, href: "/work#" + study.id });
+  }
+  function CaseStudies() {
+    return caseStudies.map(study => React.createElement("section", { key: study.id, id: study.id, className: "mx-auto max-w-6xl scroll-mt-10 px-6 pt-24" },
+      React.createElement("p", {className: "eyebrow"}, study.type),
+      React.createElement("h2", {className: "mt-4 max-w-3xl text-4xl md:text-5xl"}, study.title),
+      React.createElement("p", {className: "mt-5 max-w-3xl"}, study.detail),
+      React.createElement("p", {className: "mt-4 max-w-3xl text-muted-foreground"}, study.note)
+    ));
+  }
+  var interests =
+{% endcapture %}
+{% assign work_anchor = 'React.createElement("section", { id: "architecture-studies"' %}
+{% assign work_cases = 'React.createElement(CaseStudies, null), ' | append: work_anchor %}
+{{ portfolio | replace_first: 'var interests =', caseData | replace_first: work_anchor, work_cases }}
